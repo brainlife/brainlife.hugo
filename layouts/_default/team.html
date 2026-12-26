@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="{{ .Language.Lang }}">
 <head>
-    {{ partial "head.html" . }}
-    {{ partial "head_custom.html" . }}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ .Description }}">
+    <title>{{ .Title }} · {{ .Site.Params.logo.text1 }}</title>
+    {{ partial "site-theme-css.html" . }}
+    <link rel="stylesheet" href="{{ "css/team.css" | relURL }}?v={{ readFile "static/css/team.css" | sha256 | truncate 12 "" }}">
 </head>
-
-<body>
-	{{ partial "header.html" . }}
-	{{ partial "team.html" . }}
-	{{ partial "footer.html" . }}
-    {{ partial "base-foot.html" . }}
+<body class="site-theme team-page">
+    {{ partial "site-header.html" . }}
+    <main>
+        {{ partial "team.html" . }}
+    </main>
+    {{ partial "site-footer.html" . }}
 </body>
-
 </html>
-

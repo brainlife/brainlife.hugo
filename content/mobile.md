@@ -1,4 +1,5 @@
 ---
+googlePlayUrl: "https://play.google.com/store/apps/details?id=com.brainlife.mobile&pcampaignid=web_share"
 layout: "brainlifemobile"
 title: "Brainlife Mobile - Neuroimaging on the Go"
 description: "Access your neuroimaging data and analysis workflows from anywhere with Brainlife Mobile."
@@ -17,7 +18,7 @@ notifications:
   title: "Stay Updated with Real-Time Notifications"
   description: "Never miss important updates. Get instant notifications when your processing jobs complete, when collaborators share data, or when action is required."
   images:
-    - "img/brainlifeMobile/notification_researcher.png"
+    - "img/brainlifemobile/notification_researcher.png"
   card_title: "Real-Time Updates"
   card_description: "Stay connected to your research with instant notifications delivered straight to your device."
   features:

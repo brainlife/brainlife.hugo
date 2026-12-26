@@ -5,19 +5,21 @@
     {{ partial "head.html" . }}
     {{ partial "head_custom.html" . }}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {{ partial "site-theme-css.html" . }}
 </head>
 
-<body class="bl-mobile-page">
-    {{ partial "header.html" . }}
+<body class="site-theme bl-mobile-page">
+    {{ partial "site-header.html" . }}
+    <main>
 
     <!-- Hero Section -->
-    <section class="bl-hero">
+    <section class="bl-hero site-hero">
         <div class="bl-hero-container">
             <div class="bl-hero-left">
                 <h1>{{ .Params.hero.title }}</h1>
                 <p>{{ .Params.hero.subtitle }}</p>
                 <div class="app-buttons">
-                    <a href="#" class="store-btn">
+                    <a href="{{ .Params.googlePlayUrl }}" class="store-btn">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
                             alt="Get it on Google Play">
                     </a>
@@ -171,7 +173,7 @@
                     <strong>App Store</strong>
                 </div>
             </a>
-            <a href="#" class="store-btn">
+            <a href="{{ .Params.googlePlayUrl }}" class="store-btn">
                 <i class="fab fa-google-play fa-2x"></i>
                 <div>
                     <small>GET IT ON</small><br>
@@ -180,9 +182,8 @@
             </a>
         </div>
     </section>
-
-    {{ partial "footer.html" . }}
-    {{ partial "base-foot.html" . }}
+    </main>
+    {{ partial "site-footer.html" . }}
 
     <script>
         function toggleFaq(element) {

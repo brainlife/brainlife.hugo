@@ -1,76 +1,40 @@
-<section id="users" class="section">
-  <div class="container">
-    <div class="row rad-animation-group rad-fade-down">
-      <div class="col-12 col-md-5 mt-4 mt-md-0 my-md-auto">
-        <h3>{{ .Params.Title }}</h3>
-        <p class="lead">
-          {{ .Params.Description }}
-        </p>
-      </div>
-      <div class="col-12 col-md-7 pl-md-0 text-right">
-        <img src="{{ .Params.image | absURL }}" class="lozad img-responsive img-clip-left-backward"/>
-      </div>
+<section class="team-hero site-hero" aria-labelledby="team-title">
+    <div class="site-wrap team-hero-inner">
+        <div>
+            <h1 id="team-title">{{ .Title }}</h1>
+            <p>{{ .Description }}</p>
+            <a class="team-button" href="#current-members">Meet the team <span aria-hidden="true">↓</span></a>
+        </div>
+        {{ with .Params.image }}
+            <img class="team-hero-image" src="{{ . | relURL }}" alt="" fetchpriority="high">
+        {{ end }}
     </div>
-  </div>
 </section>
 
-<section class="section">
-<div class="container">
-   <div class="rad-animation-group rad-fade-down">
-      <h3>Current Members</h3>
-      <p class="lead">The following individuals are actively contributing to the brainlife.io project.</p>
-      <br>
-   </div>
+<div class="team-directory">
+    <nav class="site-wrap team-jump" aria-label="Team directory">
+        <a href="#current-members">Current Members</a>
+        <a href="#collaborators">Collaborators</a>
+        <a href="#contributors">Contributors</a>
+        <a href="#alumni">Alumni</a>
+    </nav>
 
-  {{ range .Params.activemembers }}
-    {{ partial "team_member.html" .}}
-  {{ end }}
-
+    {{ $groups := slice
+        (dict "id" "current-members" "title" "Current Members" "people" .Params.activemembers)
+        (dict "id" "collaborators" "title" "Collaborators" "people" .Params.collaborators)
+        (dict "id" "contributors" "title" "Contributors" "people" .Params.contributors)
+        (dict "id" "alumni" "title" "Alumni" "people" .Params.alumni)
+    }}
+    {{ range $groups }}
+        <section id="{{ .id }}" class="team-section" aria-labelledby="{{ .id }}-title">
+            <div class="site-wrap">
+                <h2 id="{{ .id }}-title">{{ .title }}</h2>
+                <div class="team-grid{{ if or (eq .id "current-members") (eq .id "alumni") }} team-grid-bios{{ end }}">
+                    {{ range .people }}
+                        {{ partial "team_member.html" . }}
+                    {{ end }}
+                </div>
+            </div>
+        </section>
+    {{ end }}
 </div>
-</section>
-
-<section class="section section-collaborator">
-   <div class="container">
-   <div class="rad-animation-group rad-fade-down">
-      <h3>Collaborators</h3>
-      <p class="lead">The following individuals are actively collaborating to the brainlife.io projects.</p>
-      <br>
-   </div>
-
-   <div class="row">
-   {{ range .Params.collaborators }}
-    <div class="col-4">
-        {{ partial "person.html" .}}
-    </div>
-   {{ end }}
-  </div>
-</section>
-
-<section class="section">
-    <div class="container">
-   <div class="rad-animation-group rad-fade-down">
-      <h3>Contributors</h3>
-      <p class="lead">Many thanks to all brainlife.io Contributors!</p>
-      <br>
-   </div>
-
-   <div class="row">
-   {{ range .Params.contributors }}
-    <div class="col-4">
-      {{ partial "person.html" .}}
-    </div>
-   {{ end }}
-</div>
-</section>
-
-<section class="section section--border-bottom rad-animation-group">
-  <div class="container">
-   <div class="rad-animation-group rad-fade-down">
-      <h3>Alumni</h3>
-      <p class="lead"></p>
-   </div>
-   {{ range .Params.alumni }}
-     {{ partial "team_member.html" .}}
-   {{ end }}
-</div>
-</section>
