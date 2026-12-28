@@ -34,10 +34,8 @@
 }
 
 .team-hero h1 {
-    font-size: clamp(2.75rem, 7vw, 5.25rem);
-    font-weight: 700;
-    letter-spacing: -.055em;
-    line-height: 1.05;
+    font-size: clamp(2.2rem, 3.4vw + 1rem, 3.6rem);
+    line-height: 1.06;
 }
 
 .team-hero p {
@@ -53,14 +51,17 @@
     gap: 10px;
     padding: 10px 16px;
     border-radius: 6px;
+    border: 1px solid var(--accent);
     background: var(--accent);
-    color: var(--bg);
-    font-weight: 650;
+    color: var(--accent-ink);
+    font-size: .93rem;
+    font-weight: 600;
     text-decoration: none;
 }
 
 .team-hero .team-button:hover {
-    background: #8ed2f1;
+    filter: brightness(1.08);
+    text-decoration: none;
 }
 
 .team-hero-image {
@@ -68,7 +69,7 @@
     width: 100%;
     aspect-ratio: 16 / 10;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 6px;
     object-fit: cover;
 }
 
@@ -81,7 +82,7 @@
 
 .team-section {
     padding-block: clamp(32px, 5vw, 64px);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--rule);
     background: var(--band);
 }
 
@@ -91,9 +92,7 @@
 
 .team-section h2 {
     margin-bottom: 22px;
-    font-size: clamp(1.65rem, 3vw, 2.35rem);
-    letter-spacing: -.035em;
-    line-height: 1.15;
+    font-size: clamp(1.5rem, 2vw + .8rem, 2.1rem);
 }
 
 .team-grid {
@@ -114,8 +113,8 @@
     gap: 14px;
     padding: clamp(14px, 2vw, 22px);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--panel);
+    border-radius: 6px;
+    background: var(--bg-2);
     overflow-wrap: anywhere;
 }
 
