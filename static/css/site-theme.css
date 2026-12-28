@@ -77,7 +77,18 @@
     color: var(--ink);
 }
 
-.site-theme .eyebrow {
+/* Undo the old theme's light 16px/28px paragraphs, with low specificity so page rules still win. */
+:where(.site-theme) p,
+:where(.site-theme) .lead {
+    margin-bottom: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: normal;
+}
+
+.site-theme .site-hero .eyebrow {
     margin: 0 0 14px;
     color: var(--accent);
     font: 500 .7rem/1.4 var(--mono);
@@ -397,11 +408,8 @@
     gap: 10px;
 }
 
-.users-hero h1,
-.bl-mobile-page .bl-hero h1 {
-    font-size: clamp(2.45rem, 5vw, 4.5rem);
-    font-weight: 700;
-    letter-spacing: -.05em;
+.site-hero h1 {
+    font-size: clamp(2.2rem, 3.4vw + 1rem, 3.6rem);
     line-height: 1.06;
 }
 
@@ -436,13 +444,8 @@
 }
 
 .users-map h2 {
-    font-size: clamp(1.75rem, 3vw, 2.55rem);
-    font-weight: 700;
-    letter-spacing: -.035em;
-}
-
-.users-map h2 {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 2vw + .8rem, 2.1rem);
 }
 
 .users-grid {
@@ -453,7 +456,7 @@
 
 .users-card {
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 6px;
     border: 1px solid var(--line);
     background: var(--bg-2);
     color: var(--muted);
@@ -468,7 +471,7 @@
 .users-card h2 {
     margin-block: 12px 8px;
     color: var(--ink);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
 }
 
 .users-card p {
@@ -479,7 +482,7 @@
     height: clamp(320px, 55vw, 600px);
     margin-top: 20px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 6px;
     background: var(--bg-2);
     color-scheme: light;
 }
@@ -489,7 +492,7 @@
     --color-white: var(--bg);
     --color-gray-light: var(--band);
     --color-gray-medium: var(--muted);
-    --color-blue: #338cb7;
+    --color-blue: var(--accent);
     --color-teal: var(--accent);
 }
 
@@ -517,6 +520,7 @@
 .bl-mobile-page :is(.feature-card, .notification-card, .notification-image-container, .faq-item) {
     background: var(--bg-2);
     border: 1px solid var(--line);
+    border-radius: 6px;
 }
 
 .bl-mobile-page :is(.bl-hero p, .feature-card p, .bl-footer-cta p) {
@@ -524,7 +528,7 @@
 }
 
 .bl-mobile-page :is(.feature-icon, .notification-card-icon, .step-icon) {
-    color: var(--bg);
+    color: var(--accent-ink);
     background: var(--accent);
     box-shadow: none;
 }
@@ -550,6 +554,18 @@
 
     .bl-mobile-page :is(.bl-hero-left, .bl-hero-right) {
         animation: none;
+    }
+}
+
+.site-theme :is(.users-card, .team-card, .feature-card) {
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-theme :is(.users-card, .team-card, .feature-card):hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+        box-shadow: 0 10px 28px -18px rgb(7 19 28 / 45%);
     }
 }
 
