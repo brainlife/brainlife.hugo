@@ -1,11 +1,11 @@
 ---
 googlePlayUrl: "https://play.google.com/store/apps/details?id=com.brainlife.mobile&pcampaignid=web_share"
 layout: "brainlifemobile"
-title: "Brainlife Mobile - Neuroimaging on the Go"
-description: "Access your neuroimaging data and analysis workflows from anywhere with Brainlife Mobile."
+title: "brainlife.io Mobile - Neuroimaging on the Go"
+description: "Access your neuroimaging data and analysis workflows from anywhere with brainlife.io Mobile."
 
 hero:
-  title: "Brainlife Mobile App"
+  title: "brainlife.io Mobile App"
   subtitle: "Begin your journey toward seamless research. Your lab is now in your pocket! Download now and stay connected to your data."
   bg_image: "img/brainlifemobile/screen1.png"
 
@@ -39,7 +39,7 @@ projects:
 
 other_features:
   title: "Powerful Features at Your Fingertips"
-  description: "Explore advanced features including data visualization, collaboration tools, and seamless integration with the Brainlife platform."
+  description: "Explore advanced features including data visualization, collaboration tools, and seamless integration with the brainlife.io platform."
   images:
     - "img/brainlifemobile/other1.png"
     - "img/brainlifemobile/other2.png"
@@ -47,10 +47,10 @@ other_features:
 
 how_it_works:
   title: "How it works"
-  subtitle: "A step-by-step guide on how to get started on Brainlife Mobile"
+  subtitle: "A step-by-step guide on how to get started on brainlife.io Mobile"
   steps:
     - title: "Sign Up / Log In"
-      description: "Your research starts here! Download now and log in with your existing Brainlife credentials."
+      description: "Your research starts here! Download now and log in with your existing brainlife.io credentials."
       icon: "fa-user-plus"
     
     - title: "Access Projects"
@@ -68,8 +68,8 @@ how_it_works:
 faq:
   title: "Frequently Asked Questions"
   items:
-    - question: "Is Brainlife Mobile free?"
-      answer: "Yes, the Brainlife Mobile app is free to download and use for all registered Brainlife users."
+    - question: "Is brainlife.io Mobile free?"
+      answer: "Yes, the brainlife.io Mobile app is free to download and use for all registered brainlife.io users."
     
     - question: "Can I run new processes from the app?"
       answer: "Currently, the app focuses on monitoring and viewing. Launching new complex pipelines is best done on the web platform, but you can retry failed jobs."
@@ -78,10 +78,10 @@ faq:
       answer: "Absolutely. We use the same enterprise-grade security and authentication as the web platform to ensure your research data remains protected."
     
     - question: "Which platforms are supported?"
-      answer: "Brainlife Mobile is available for both iOS and Android devices."
+      answer: "brainlife.io Mobile is available for both iOS and Android devices."
 
 cta:
   title: "Your one stop spot for research management"
-  subtitle: "Download Brainlife Mobile Now"
+  subtitle: "Download brainlife.io Mobile Now"
   text: "Your lab starts here! Download now and accelerate your research!"
 ---

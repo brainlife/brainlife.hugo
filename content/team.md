@@ -170,7 +170,6 @@ alumni:
     title: "Postdoctoral Researcher"
     bio: "Sophia was a NSF SBE Postdoctoral Fellow working under the supervision of Franco. Sophia used brainlife.io to map white-matter microstruture to understand human development and learning. After working with the brainlife.io, Sophia took on a position of Assistant Professor of Psychology and Human Development at the Peabody College of Education and Human Development, Vanderbilt University."
     url: "https://scholar.google.com/citations?user=xNYnb6wAAAAJ&hl=en"
-    avatar: "img/team/sophia_cropped_750x750.jpg"
 
   - name: "Brent C. McPherson"
     title: "Graduate Student"
@@ -252,7 +251,7 @@ alumni:
 
   - name: "Bradley Caron"
     title: "Data Scientist"
-    bio: "Brad holds a Ph.D. in Vision Science and Neuroscience from Indiana University. His research focusses on the integration of neuroimaging data modalities and machine learning to understand concussion and human vision. Brad has used Brainlife to publish multiple datasets and has developed several data preprocessing Apps. Brad has also written tutorials that introduce how to use Brainlife and core Python Notebooks templates that demonstrate how to apply statistical methods data preprocessed on brainlife. Brad is passionate about science, sports, and civil rights."
+    bio: "Brad holds a Ph.D. in Vision Science and Neuroscience from Indiana University. His research focusses on the integration of neuroimaging data modalities and machine learning to understand concussion and human vision. Brad has used brainlife.io to publish multiple datasets and has developed several data preprocessing Apps. Brad has also written tutorials that introduce how to use brainlife.io and core Python Notebooks templates that demonstrate how to apply statistical methods data preprocessed on brainlife. Brad is passionate about science, sports, and civil rights."
     url: "https://scholar.google.com/citations?user=fU9K6GgAAAAJ&hl=en"
     avatar: "img/team/brad.png"
 

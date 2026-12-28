@@ -13,6 +13,7 @@
     --muted: #a9bac6;
     --accent: #57b7e3;
     --line: rgb(238 243 246 / 16%);
+    --hero-image: url("../images/hero-flow-field.webp");
     margin: 0;
     color-scheme: dark;
     background: var(--bg);
@@ -51,7 +52,7 @@
     z-index: 2;
     border-bottom: 1px solid var(--line);
     background: linear-gradient(rgb(7 19 28 / 72%), rgb(7 19 28 / 72%)),
-        var(--bg) url("../images/hero-flow-field.webp") center top / 100% auto;
+        var(--bg) var(--hero-image) center top / 100% auto;
 }
 
 .site-header-inner,
@@ -277,10 +278,10 @@
     }
 }
 
-/* Flow field rendered from About’s D.field with seed 2026. */
+/* Flow-field background image (defined once as --hero-image). */
 .site-theme .site-hero {
     background-image: linear-gradient(90deg, rgb(7 19 28 / 38%), transparent 65%),
-        url("../images/hero-flow-field.webp");
+        var(--hero-image);
     background-position: center;
     background-size: cover;
 }
@@ -288,7 +289,7 @@
 @media (max-width: 760px) {
     .site-theme .site-hero {
         background-image: linear-gradient(rgb(7 19 28 / 48%), rgb(7 19 28 / 48%)),
-            url("../images/hero-flow-field.webp");
+            var(--hero-image);
         background-position: 68% center;
     }
 }
@@ -322,22 +323,6 @@
     gap: 10px;
 }
 
-.site-footer-brand img {
-    display: block;
-    flex: none;
-    width: auto;
-    height: 26px;
-}
-
-.about-hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(24px, 5vw, 64px);
-    padding-block: clamp(40px, 7vw, 96px);
-}
-
-.about-hero h1,
 .users-hero h1,
 .bl-mobile-page .bl-hero h1 {
     font-size: clamp(2.45rem, 5vw, 4.5rem);
@@ -346,34 +331,17 @@
     line-height: 1.06;
 }
 
-.about-page .lead,
 .users-page .lead {
     color: var(--muted);
     font-size: clamp(1rem, 1.5vw, 1.125rem);
     font-weight: 400;
 }
 
-.about-hero .lead,
 .users-hero .lead {
     margin-block: 20px;
     max-width: 65ch;
 }
 
-.about-hero img,
-.about-video iframe {
-    display: block;
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-}
-
-.about-socials {
-    display: flex;
-    gap: 18px;
-    margin-top: 20px;
-}
-
-.about-video,
 .users-hero,
 .users-content,
 .users-map {
@@ -388,83 +356,19 @@
     padding-bottom: clamp(30px, 5vw, 60px);
 }
 
-.about-video,
-.about-page .section:nth-of-type(even),
 .users-content,
 .bl-mobile-page .bl-footer-cta {
     background: var(--band);
 }
 
-.about-video iframe {
-    max-width: 920px;
-    margin-inline: auto;
-    aspect-ratio: 16 / 9;
-}
-
-.about-page .section > .container {
-    max-width: 1240px;
-    padding-inline: clamp(20px, 4vw, 40px);
-}
-
-.about-page .section h2,
 .users-map h2 {
     font-size: clamp(1.75rem, 3vw, 2.55rem);
     font-weight: 700;
     letter-spacing: -.035em;
 }
 
-.about-page .section h2,
-.about-page .section h3,
 .users-map h2 {
     margin-bottom: 14px;
-}
-
-.about-page .section--border-bottom::after,
-.about-page .section li::before {
-    background: var(--line);
-}
-
-.about-page .section li,
-.about-page .testimonial__author-info span {
-    color: var(--muted);
-}
-
-.about-page .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--bg);
-    border-radius: 6px;
-}
-
-.about-page .btn-primary:hover {
-    background: #8ed2f1;
-    border-color: #8ed2f1;
-}
-
-.about-page .section--contact {
-    background-image: none;
-}
-
-.about-page .section--contact .container,
-.about-page .form-control {
-    background: var(--panel);
-    border-color: var(--line);
-    color: var(--ink);
-}
-
-.about-page .contact__info {
-    color: var(--ink);
-}
-
-.about-page .clients__item {
-    opacity: 1;
-    background: #f7f8f6;
-    border-radius: 6px;
-    padding: 10px;
-}
-
-.about-page .section div[class*=col-] img.image-left-overflow {
-    margin-left: 0;
 }
 
 .users-grid {
@@ -569,16 +473,6 @@
 }
 
 @media (max-width: 767px) {
-    .about-hero-inner {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .about-page .about__profile-picture {
-        flex-basis: 100%;
-        width: 100%;
-        max-width: 100%;
-        margin-inline: 0;
-    }
 
     .bl-mobile-page :is(.bl-hero-left, .bl-hero-right) {
         animation: none;

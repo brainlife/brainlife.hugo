@@ -50,7 +50,7 @@ about:
   enable: true
   title: "Developed for Neuroscientists"
   content: '
-    Brainlife is a community-oriented project led by the Pestilli Lab at UT-Austin, and contributed to by over ten additional research groups and institutions. The platform is designed and constantly improved by a community of developers and researchers for the benefit of other neuroscientists. Over 400 data processing Apps have been developed by researchers from around the world.
+    brainlife.io is a community-oriented project led by the Pestilli Lab at UT-Austin, and contributed to by over ten additional research groups and institutions. The platform is designed and constantly improved by a community of developers and researchers for the benefit of other neuroscientists. Over 400 data processing Apps have been developed by researchers from around the world.
     '
   button:
     icon: "icon-smile-fill"
@@ -77,14 +77,14 @@ education:
 experience:
   enable: true
   title: "A turnkey analysis platform"
-  description: "Brainlife is a turnkey software-as-a-service (SaaS) solution. It is not software that users must download, install, and operate at their institution. By simply signing up,  you will have immediate access to our large storage systems, and many major HPC resources."
+  description: "brainlife.io is a turnkey software-as-a-service (SaaS) solution. It is not software that users must download, install, and operate at their institution. By simply signing up,  you will have immediate access to our large storage systems, and many major HPC resources."
   button:
     icon: "icon-linkedin-fill"
     btnText: "Github"
     URL: "https://github.com/brainlife"
   button2:
     icon: "icon-profile-fill"
-    btnText: "Brainlife Architecture"
+    btnText: "brainlife.io Architecture"
     URL: "/docs/technical/arthitecture/"
 
   items:
@@ -106,14 +106,14 @@ experience:
 # sponsors and features
 client_and_work:
   title: "Sponsors"
-  content: "Brainlife is publicly funded by the NFS, DoD, Kavli Foundation, and NIH awards. The public-funding model allows us to collaborate with other publicly funded projects and support unique resources at no cost. Brainlife’s mission is to serve the neuroscience community, support scientific reproducibility, and accelerate discovery." 
+  content: "brainlife.io is publicly funded by the NFS, DoD, Kavli Foundation, and NIH awards. The public-funding model allows us to collaborate with other publicly funded projects and support unique resources at no cost. brainlife.io’s mission is to serve the neuroscience community, support scientific reproducibility, and accelerate discovery." 
   enable: true
 
   clients:
     - logo:
         x: "img/clients/ref.aws.png"
         _2x: "img/clients/ref.aws.png"
-      alt: "Brainlife"
+      alt: "brainlife.io"
       url: "https://brainlife.io"
 
     - logo:
@@ -181,7 +181,7 @@ client_and_work:
 
   works:
     - title: "Supercomputing resources"
-      description: "Brainlife provides millions of free computing hours supported by NSF and donated cycles to researchers and students."
+      description: "brainlife.io provides millions of free computing hours supported by NSF and donated cycles to researchers and students."
       button:
         icon: "icon-arrow-right"
         btnText: "Resources"
@@ -193,7 +193,7 @@ client_and_work:
 
 
     - title: "Cloud Storage"
-      description: "Brainlife provides secure cloud storage of raw data as well as data derivatives supported by the AWS Open Data Program."
+      description: "brainlife.io provides secure cloud storage of raw data as well as data derivatives supported by the AWS Open Data Program."
       button:
         icon: "icon-arrow-right"
         btnText: "AWS S3"
@@ -204,7 +204,7 @@ client_and_work:
       is_even: true
 
     - title: "Collaborate"
-      description: "You will be able to collaborate and analyze your data with other researchers from around the world. Over 2,000 users worldwide have benefited from Brainlife."
+      description: "You will be able to collaborate and analyze your data with other researchers from around the world. Over 2,000 users worldwide have benefited from brainlife.io."
       button:
         icon: "icon-arrow-right"
         btnText: "Users"
