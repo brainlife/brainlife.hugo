@@ -88,6 +88,15 @@
     letter-spacing: normal;
 }
 
+/* The old theme also gives every link inside a paragraph or span a bottom border and bold text. */
+.site-theme :is(p, span) a {
+    border-bottom: 0;
+}
+
+:where(.site-theme) :is(p, span) a {
+    font-weight: inherit;
+}
+
 .site-theme .site-hero .eyebrow {
     margin: 0 0 14px;
     color: var(--accent);
@@ -575,4 +584,53 @@
         opacity: 1;
         transform: none;
     }
+}
+
+/* 404 and 403 pages */
+.error-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.error-page main {
+    display: flex;
+    flex: 1;
+}
+
+.error-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.error-hero > .site-wrap {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    width: 100%;
+    padding-block: clamp(64px, 12vw, 144px);
+}
+
+.error-text {
+    max-width: 52ch;
+    margin-block: 18px 26px;
+    color: var(--muted);
+}
+
+.site-theme a.error-btn {
+    display: inline-flex;
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: .93rem;
+    font-weight: 600;
+}
+
+.site-theme a.error-btn:hover {
+    filter: brightness(1.08);
+    text-decoration: none;
 }
