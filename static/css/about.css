@@ -1,0 +1,334 @@
+/* About page. Colours, type and card styles come from site-theme.css (the landing page tokens). */
+.about-page :is(h1, h2, h3, p, dl, dd, figure, blockquote, ul) {
+    margin: 0;
+}
+
+.about-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(20px, 3vw, 48px);
+    align-items: center;
+    padding-block: clamp(40px, 6vw, 88px);
+}
+
+.about-lede {
+    max-width: 62ch;
+    margin-top: 18px !important;
+    color: var(--muted);
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.about-page a.about-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: .93rem;
+    font-weight: 600;
+}
+
+.about-page a.about-btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.about-page a.about-btn:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.about-hero-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.about-section {
+    padding-block: clamp(48px, 7vw, 96px);
+    border-top: 1px solid var(--rule);
+}
+
+.about-section:nth-of-type(odd) {
+    background: var(--band);
+}
+
+.about-head {
+    display: grid;
+    gap: 10px;
+    max-width: 62ch;
+    margin-bottom: 28px;
+}
+
+.about-head h2 {
+    font-size: clamp(1.5rem, 2vw + .8rem, 2.1rem);
+}
+
+.about-head > p:not(.eyebrow),
+.about-card p,
+.about-feature p {
+    color: var(--muted);
+}
+
+/* Eyebrows outside the hero use the light-page accent. */
+.about-section .eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font: 500 .7rem/1.4 var(--mono);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.about-more {
+    font-weight: 600;
+}
+
+.about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px !important;
+}
+
+.about-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-width: 1080px;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--hero);
+}
+
+.about-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.about-split-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: center;
+}
+
+.about-split-inner .about-head {
+    margin-bottom: 0;
+}
+
+.about-split-inner img,
+.about-feature img {
+    width: 100%;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+}
+
+.about-card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-2);
+    color: var(--ink);
+}
+
+a.about-card:hover {
+    text-decoration: none;
+}
+
+.about-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+}
+
+.about-card h3,
+.about-feature h3 {
+    font-size: 1.15rem;
+}
+
+.about-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px !important;
+    padding: 0;
+    list-style: none;
+}
+
+.about-logos a {
+    display: grid;
+    place-items: center;
+    height: 84px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.about-logos img {
+    max-width: 100%;
+    max-height: 52px;
+    object-fit: contain;
+}
+
+.about-features {
+    display: grid;
+    gap: 16px;
+}
+
+.about-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(16px, 3vw, 40px);
+    align-items: center;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-2);
+}
+
+.about-feature > div {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+}
+
+.about-feature img {
+    max-height: 240px;
+}
+
+.about-quote blockquote {
+    color: var(--ink);
+    font-size: 1rem;
+}
+
+.about-quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.about-quote figcaption img {
+    width: 48px;
+    height: 48px;
+    aspect-ratio: auto;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.about-quote figcaption b {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.about-contact-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 72px);
+}
+
+.about-contact-inner h2 {
+    margin-block: 10px 20px;
+    font-size: clamp(1.5rem, 2vw + .8rem, 2.1rem);
+}
+
+.about-contact dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 24px;
+}
+
+.about-contact dt {
+    color: var(--muted);
+    font: 500 .75rem/1.9 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.about-newsletter {
+    display: grid;
+    gap: 10px;
+}
+
+.about-newsletter label {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.about-newsletter div {
+    display: flex;
+    gap: 8px;
+}
+
+.about-newsletter input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-2);
+    color: var(--ink);
+    font: inherit;
+}
+
+.about-newsletter button {
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 600 .93rem var(--font);
+    cursor: pointer;
+}
+
+.about-newsletter input:focus-visible,
+.about-newsletter button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.about-newsletter p {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.about-trap {
+    position: absolute;
+    left: -5000px;
+}
+
+@media (max-width: 860px) {
+    .about-hero-inner,
+    .about-split-inner,
+    .about-feature,
+    .about-contact-inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

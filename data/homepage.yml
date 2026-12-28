@@ -80,7 +80,7 @@ experience:
   description: "brainlife.io is a turnkey software-as-a-service (SaaS) solution. It is not software that users must download, install, and operate at their institution. By simply signing up,  you will have immediate access to our large storage systems, and many major HPC resources."
   button:
     icon: "icon-linkedin-fill"
-    btnText: "Github"
+    btnText: "GitHub"
     URL: "https://github.com/brainlife"
   button2:
     icon: "icon-profile-fill"
@@ -106,7 +106,7 @@ experience:
 # sponsors and features
 client_and_work:
   title: "Sponsors"
-  content: "brainlife.io is publicly funded by the NFS, DoD, Kavli Foundation, and NIH awards. The public-funding model allows us to collaborate with other publicly funded projects and support unique resources at no cost. brainlife.io’s mission is to serve the neuroscience community, support scientific reproducibility, and accelerate discovery." 
+  content: "brainlife.io is publicly funded by the NSF, DoD, Kavli Foundation, and NIH awards. The public-funding model allows us to collaborate with other publicly funded projects and support unique resources at no cost. brainlife.io’s mission is to serve the neuroscience community, support scientific reproducibility, and accelerate discovery." 
   enable: true
 
   clients:
