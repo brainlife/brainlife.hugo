@@ -1,0 +1,64 @@
+{{ $current := strings.TrimSuffix "/" .RelPermalink }}
+<header class="site-header">
+    <div class="site-wrap site-header-inner">
+        <a class="site-brand" href="{{ "about/" | relURL }}" aria-label="brainlife.io home">
+            <img src="{{ "images/brand/brainlife-mark-lightblue-orange-app-on-dark.svg" | relURL }}" alt="">
+            <span>brainlife<span class="site-brand-domain">.io</span></span>
+        </a>
+        <details class="site-menu">
+            <summary aria-label="Navigation menu" aria-controls="site-nav">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </summary>
+        </details>
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+            <a href="https://connects.brainlife.io/apps?scope=public">Apps</a>
+            <a href="https://connects.brainlife.io/public-datasets">Datasets</a>
+            <a href="https://connects.brainlife.io/research">Publications</a>
+            <a href="https://brainlife.github.io/docs-next/">Docs</a>
+            <details class="brainlife-nav">
+                <summary>brainlife.io</summary>
+                <ul>
+                    {{ range slice "About" "Team" "Users" "Mobile" }}
+                        {{ $path := printf "/%s" (lower .) }}
+                        <li><a href="{{ $path }}/"{{ if eq $current $path }} aria-current="page"{{ end }}>{{ . }}</a></li>
+                    {{ end }}
+                </ul>
+            </details>
+            <a class="site-sign-in" href="https://connects.brainlife.io/dashboard">Sign in</a>
+        </nav>
+    </div>
+</header>
+
+<script>
+    (() => {
+        const header = document.currentScript.previousElementSibling;
+        const menu = header.querySelector('.site-menu');
+        const dropdown = header.querySelector('.brainlife-nav');
+        const wide = window.matchMedia('(width > 840px)');
+
+        function closeMenu() {
+            dropdown.open = false;
+            menu.open = false;
+        }
+
+        header.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            const open = dropdown.open ? dropdown : menu.open ? menu : null;
+            if (!open) return;
+            open.open = false;
+            open.querySelector('summary').focus();
+        });
+        header.addEventListener('click', (event) => {
+            if (event.target.closest('.site-nav a')) closeMenu();
+        });
+        document.addEventListener('click', (event) => {
+            if (!header.contains(event.target)) closeMenu();
+            else if (!dropdown.contains(event.target)) dropdown.open = false;
+        });
+        wide.addEventListener('change', (event) => {
+            if (event.matches) closeMenu();
+        });
+    })();
+</script>

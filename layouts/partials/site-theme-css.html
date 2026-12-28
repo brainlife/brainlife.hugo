@@ -1,0 +1,2 @@
+{{- $stylesheet := "css/site-theme.css" -}}
+<link rel="stylesheet" href="{{ $stylesheet | relURL }}?v={{ readFile (printf "static/%s" $stylesheet) | sha256 | truncate 12 "" }}">

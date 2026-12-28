@@ -4,13 +4,15 @@
 <head>
     {{ partial "head.html" . }}
     {{ partial "head_custom.html" . }}
+    {{ partial "site-theme-css.html" . }}
 </head>
 
-<body>
-	{{ partial "header.html" . }}
+<body class="site-theme users-page">
+	{{ partial "site-header.html" . }}
+    <main>
     {{ partial "usersmap.html" . }}
-	{{ partial "footer.html" . }}
-    {{ partial "base-foot.html" . }}
+    </main>
+	{{ partial "site-footer.html" . }}
 </body>
 
 </html>

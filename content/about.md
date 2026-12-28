@@ -1,4 +1,4 @@
 ---
-title: "Brainlife.io"
+title: "brainlife.io"
 layout: "about"
 ---
