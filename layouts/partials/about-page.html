@@ -1,0 +1,151 @@
+{{ $d := .Site.Data.homepage }}
+{{ with $d.showcase }}
+<section class="site-hero about-hero" aria-labelledby="about-title">
+    <div class="site-wrap about-hero-inner">
+        <div>
+            <p class="eyebrow">Open platform · The University of Texas at Austin</p>
+            <h1 id="about-title">{{ .subtitle }}</h1>
+            <p class="about-lede">{{ .description | safeHTML }}</p>
+            <div class="about-actions">
+                <a class="about-btn about-btn-primary" href="https://connects.brainlife.io/dashboard">Start a project</a>
+                {{ range .socialLinks }}
+                    <a class="about-btn" href="{{ .URL }}">{{ if eq .icon "github" }}GitHub{{ else if eq .icon "twitter" }}X / Twitter{{ else if eq .icon "youtube" }}YouTube{{ else }}{{ .icon | title }}{{ end }}</a>
+                {{ end }}
+            </div>
+        </div>
+        <img class="about-hero-image" src="{{ .image | relURL }}" alt="" fetchpriority="high">
+    </div>
+</section>
+{{ end }}
+
+<section class="about-section about-video" aria-label="brainlife.io video">
+    <div class="site-wrap">
+        <div class="about-video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/JXKPRWwcPx8" title="brainlife.io video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+{{ with $d.about }}{{ if .enable }}
+<section class="about-section about-split">
+    <div class="site-wrap about-split-inner">
+        <div class="about-head">
+            <p class="eyebrow">Community</p>
+            <h2>{{ .title }}</h2>
+            <p>{{ .content | safeHTML }}</p>
+            <a class="about-more" href="{{ .button.URL }}">{{ .button.btnText }} →</a>
+        </div>
+        <img src="{{ .image.x | relURL }}" alt="" loading="lazy">
+    </div>
+</section>
+{{ end }}{{ end }}
+
+{{ with $d.experience }}{{ if .enable }}
+<section class="about-section">
+    <div class="site-wrap">
+        <div class="about-head">
+            <p class="eyebrow">Software as a service</p>
+            <h2>{{ .title }}</h2>
+            <p>{{ .description }}</p>
+        </div>
+        <div class="about-grid">
+            {{ range .items }}
+                <a class="about-card" href="{{ .url | relURL }}">
+                    <img src="{{ .image | relURL }}" alt="" loading="lazy">
+                    <h3>{{ .title }}</h3>
+                    <p>{{ .content | safeHTML }}</p>
+                </a>
+            {{ end }}
+        </div>
+        <p class="about-links">
+            <a class="about-more" href="{{ .button.URL }}">{{ .button.btnText }} →</a>
+            <a class="about-more" href="{{ .button2.URL | relURL }}">{{ .button2.btnText }} →</a>
+        </p>
+    </div>
+</section>
+{{ end }}{{ end }}
+
+{{ with $d.client_and_work }}{{ if .enable }}
+<section class="about-section">
+    <div class="site-wrap">
+        <div class="about-head">
+            <p class="eyebrow">Funding and infrastructure</p>
+            <h2>{{ .title }}</h2>
+            <p>{{ .content | safeHTML }}</p>
+        </div>
+        <ul class="about-logos">
+            {{ range .clients }}
+                <li><a href="{{ .url }}"><img src="{{ .logo.x | relURL }}" alt="{{ .alt }}" loading="lazy"></a></li>
+            {{ end }}
+        </ul>
+        <div class="about-features">
+            {{ range .works }}
+                <article class="about-feature">
+                    <img src="{{ .image.x | relURL }}" alt="" loading="lazy">
+                    <div>
+                        <h3>{{ .title }}</h3>
+                        <p>{{ .description }}</p>
+                        <a class="about-more" href="{{ .button.URL | relURL }}">{{ .button.btnText }} →</a>
+                    </div>
+                </article>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}{{ end }}
+
+{{ with $d.testimonial }}{{ if .enable }}
+<section class="about-section">
+    <div class="site-wrap">
+        <div class="about-head">
+            <p class="eyebrow">In their words</p>
+            <h2>{{ .title }}</h2>
+        </div>
+        <div class="about-grid">
+            {{ range .items }}
+                <figure class="about-card about-quote">
+                    <blockquote>{{ .content }}</blockquote>
+                    <figcaption>
+                        <img src="{{ .image.x | relURL }}" alt="" width="48" height="48" loading="lazy">
+                        <span><b>{{ .name }}</b><br>{{ .position }}</span>
+                    </figcaption>
+                </figure>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}{{ end }}
+
+<section class="about-section about-contact">
+    <div class="site-wrap about-contact-inner">
+        {{ with $d.contact }}{{ if .enable }}
+        <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>{{ .title }}</h2>
+            <dl>
+                <dt>{{ .email.title }}</dt><dd>{{ .email.email | safeHTML }}</dd>
+                <dt>{{ .phone.title }}</dt><dd><a href="tel:{{ replace .phone.number " " "" }}">{{ .phone.number }}</a></dd>
+                <dt>{{ .address.title }}</dt><dd>{{ .address.address | safeHTML }}</dd>
+            </dl>
+        </div>
+        {{ end }}{{ end }}
+        {{ with $d.newsletter }}{{ if .enable }}
+        <div>
+            <p class="eyebrow">Newsletter</p>
+            <h2>{{ .title }}</h2>
+            <form class="about-newsletter" action="https://brainlife.us12.list-manage.com/subscribe/post?u=0f52b0cd65a88d27aa83d8005&amp;id=8d07cef694" method="post" target="_blank">
+                <label for="newsletter-email">Email address</label>
+                <div>
+                    <input id="newsletter-email" type="email" name="EMAIL" required autocomplete="email">
+                    <button type="submit">Sign up</button>
+                </div>
+                <!-- Mailchimp's bot trap: people never see or fill this field. -->
+                <input class="about-trap" type="text" name="b_0f52b0cd65a88d27aa83d8005_8d07cef694" tabindex="-1" value="" aria-hidden="true">
+                <p>{{ .note }}</p>
+            </form>
+        </div>
+        {{ end }}{{ end }}
+    </div>
+</section>

@@ -1,23 +1,16 @@
-<!-- inject:../components/baseHead/baseHeadStart.html -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     {{ partial "head.html" . }}
     {{ partial "head_custom.html" . }}
+    {{ partial "site-theme-css.html" . }}
+    <link rel="stylesheet" href="{{ "css/about.css" | relURL }}?v={{ readFile "static/css/about.css" | sha256 | truncate 12 "" }}">
 </head>
-
-<body>
-
-	{{ partial "header.html" . }}
-
-	{{ range .Site.Params.sections }}
-	{{ partial . $ }}
-	{{ end }}
-
-	{{ partial "footer.html" . }}
-    {{ partial "base-foot.html" . }}
+<body class="site-theme about-page">
+    {{ partial "site-header.html" . }}
+    <main>
+        {{ partial "about-page.html" . }}
+    </main>
+    {{ partial "site-footer.html" . }}
 </body>
-
 </html>
-<!-- endinject -->
