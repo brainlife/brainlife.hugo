@@ -77,8 +77,6 @@ disableKinds = ["sitemap"]
 
 [params]
 
-  sections = ["showcase", "about", "education", "experience", "client-and-work", "testimonial", "contact", "newsletter"]
-
   #disabled for GDPR
   #googleTagManagerID = "GTM-TM7KT8B" 
 
