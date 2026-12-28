@@ -52,11 +52,6 @@ collaborators:
     url: "https://psych.indiana.edu/directory/faculty/puce-aina.html"
     avatar: "img/team/PuceHelsinki_Feb2016_cropped.jpg"
 
-  - name: "Sophia Vinci-Booher"
-    title: "Assistant Professor of Psychology and Human Development at the Peabody College of Education and Human Development, Vanderbilt University"
-    url: "https://scholar.google.com/citations?user=xNYnb6wAAAAJ&hl=en"
-    avatar: "img/team/sophia_cropped_750x750.jpg"
-
   - name: "Maximilien Chaumon"
     title: "Research Associate, Institut du Cerveau et de la Moelle épinière (ICM), Sorbone University"
     url: "https://scholar.google.com/citations?user=C81NXEkAAAAJ&hl=en"
@@ -170,6 +165,7 @@ alumni:
     title: "Postdoctoral Researcher"
     bio: "Sophia was a NSF SBE Postdoctoral Fellow working under the supervision of Franco. Sophia used brainlife.io to map white-matter microstruture to understand human development and learning. After working with the brainlife.io, Sophia took on a position of Assistant Professor of Psychology and Human Development at the Peabody College of Education and Human Development, Vanderbilt University."
     url: "https://scholar.google.com/citations?user=xNYnb6wAAAAJ&hl=en"
+    avatar: "img/team/sophia_cropped_750x750.jpg"
 
   - name: "Brent C. McPherson"
     title: "Graduate Student"
