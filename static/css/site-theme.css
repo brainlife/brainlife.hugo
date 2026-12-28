@@ -1,24 +1,88 @@
+/* Colours, type and spacing follow the brainlife.io landing page (landing-next,
+   features/LandingV3/landing-v3.css): light pages with a dark hero band, and a dark
+   page when the visitor's system asks for it. */
 @font-face {
-    font-family: Inter;
-    src: url("../fonts/inter/Inter-upright.var.woff2") format("woff2");
+    font-family: "DM Sans";
+    src: url("../fonts/dm-sans/dm-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    src: url("../fonts/geist-mono/geist-mono-latin-wght-normal.woff2") format("woff2");
     font-weight: 100 900;
     font-display: swap;
 }
 
 .site-theme {
-    --bg: #07131c;
-    --band: #0a1a25;
-    --panel: #0e202c;
-    --ink: #eef3f6;
-    --muted: #a9bac6;
-    --accent: #57b7e3;
-    --line: rgb(238 243 246 / 16%);
+    --bg: #f7f8f6;
+    --bg-2: #ffffff;
+    --band: #eff2ee;
+    --ink: #1d2230;
+    --muted: #5a6273;
+    --line: #c9cfd6;
+    --rule: rgb(29 34 48 / 12%);
+    --accent: #3d6a92;
+    --accent-ink: #ffffff;
+    --hero: #07131c;
+    --hero-band: #0a1a25;
+    --hero-bg-2: #0b1f2d;
+    --hero-ink: #eef3f6;
+    --hero-muted: #a9bac6;
+    --hero-line: rgb(238 243 246 / 16%);
+    --hero-accent: #3b9fd0;
+    --hero-accent-ink: #0b1a24;
+    --blue: #005981;
+    --red: #a9262c;
+    --orange: #e57536;
+    --yellow: #f9c926;
+    --font: "DM Sans", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
     --hero-image: url("../images/hero-flow-field.webp");
     margin: 0;
-    color-scheme: dark;
+    color-scheme: light;
     background: var(--bg);
     color: var(--ink);
-    font: 1rem/1.6 Inter, system-ui, sans-serif;
+    font: 17px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+    .site-theme {
+        --bg: #07131c;
+        --bg-2: #0b1f2d;
+        --band: #0a1a25;
+        --ink: #eef3f6;
+        --muted: #a9bac6;
+        --line: rgb(238 243 246 / 18%);
+        --rule: rgb(238 243 246 / 12%);
+        --accent: #3b9fd0;
+        --accent-ink: #0b1a24;
+        color-scheme: dark;
+    }
+}
+
+/* The header and the hero band are always dark, as on the landing page. */
+.site-theme :is(.site-header, .site-hero) {
+    --bg: var(--hero);
+    --bg-2: var(--hero-bg-2);
+    --band: var(--hero-band);
+    --ink: var(--hero-ink);
+    --muted: var(--hero-muted);
+    --line: var(--hero-line);
+    --accent: var(--hero-accent);
+    --accent-ink: var(--hero-accent-ink);
+    color-scheme: dark;
+    color: var(--ink);
+}
+
+.site-theme .eyebrow {
+    margin: 0 0 14px;
+    color: var(--accent);
+    font: 500 .7rem/1.4 var(--mono);
+    letter-spacing: .18em;
+    text-transform: uppercase;
 }
 
 .site-theme *,
@@ -29,10 +93,20 @@
 
 .site-theme :is(h1, h2, h3, h4, h5, h6) {
     color: var(--ink);
+    font-family: var(--font);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.1;
+    text-wrap: balance;
 }
 
 .site-theme a {
     color: var(--accent);
+    text-decoration: none;
+}
+
+.site-theme a:hover {
+    text-decoration: underline;
     text-underline-offset: .2em;
 }
 
@@ -42,9 +116,9 @@
 }
 
 .site-wrap {
-    max-width: 1240px;
+    max-width: 1360px;
     margin-inline: auto;
-    padding-inline: clamp(20px, 4vw, 40px);
+    padding-inline: max(16px, min(4vw, 40px));
 }
 
 .site-header {
@@ -113,7 +187,7 @@
 .site-nav .site-sign-in {
     margin-left: 6px;
     padding: 8px 14px;
-    border: 1px solid rgb(238 243 246 / 35%);
+    border: 1px solid var(--line);
     border-radius: 6px;
 }
 
@@ -191,7 +265,7 @@
 .brainlife-nav li a:hover,
 .brainlife-nav li a:focus-visible,
 .brainlife-nav li a[aria-current="page"] {
-    background: var(--panel);
+    background: var(--bg-2);
     text-decoration: none;
 }
 
@@ -217,7 +291,7 @@
         gap: 5px;
         width: 44px;
         height: 44px;
-        border: 1px solid rgb(238 243 246 / 35%);
+        border: 1px solid var(--line);
         border-radius: 6px;
         cursor: pointer;
         list-style: none;
@@ -297,13 +371,13 @@
 .site-hero::after {
     content: "";
     display: block;
-    height: 4px;
-    background: linear-gradient(to right, #005981 25%, #a9262c 25% 50%, #e57536 50% 75%, #f9c926 75%);
+    height: 6px;
+    background: linear-gradient(90deg, var(--blue) 0 25%, var(--red) 25% 50%, var(--orange) 50% 75%, var(--yellow) 75% 100%);
 }
 
 .site-footer {
     padding-block: 36px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--rule);
     background: var(--bg);
     color: var(--muted);
     font-size: .88rem;
@@ -381,7 +455,7 @@
     padding: 20px;
     border-radius: 10px;
     border: 1px solid var(--line);
-    background: var(--panel);
+    background: var(--bg-2);
     color: var(--muted);
 }
 
@@ -406,7 +480,7 @@
     margin-top: 20px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--panel);
+    background: var(--bg-2);
     color-scheme: light;
 }
 
@@ -441,7 +515,7 @@
 }
 
 .bl-mobile-page :is(.feature-card, .notification-card, .notification-image-container, .faq-item) {
-    background: var(--panel);
+    background: var(--bg-2);
     border: 1px solid var(--line);
 }
 
