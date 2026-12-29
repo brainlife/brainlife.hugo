@@ -4,206 +4,241 @@
 <head>
     {{ partial "head.html" . }}
     {{ partial "head_custom.html" . }}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     {{ partial "site-theme-css.html" . }}
+    {{- $mobileCss := "css/brainlifemobile.css" -}}
+    <link rel="stylesheet" href="{{ $mobileCss | relURL }}?v={{ readFile (printf "static/%s" $mobileCss) | sha256 | truncate 12 "" }}">
 </head>
 
 <body class="site-theme bl-mobile-page">
     {{ partial "site-header.html" . }}
-    <main>
 
-    <!-- Hero Section -->
-    <section class="bl-hero site-hero">
-        <div class="bl-hero-container">
-            <div class="bl-hero-left">
-                <h1>{{ .Params.hero.title }}</h1>
-                <p>{{ .Params.hero.subtitle }}</p>
-                <div class="app-buttons">
-                    <a href="{{ .Params.googlePlayUrl }}" class="store-btn">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-                            alt="Get it on Google Play">
-                    </a>
-                    <a href="#" class="store-btn">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
-                            alt="Download on the App Store">
-                    </a>
-                </div>
-            </div>
-            <div class="bl-hero-right">
-                <img src="{{ .Site.BaseURL }}img/brainlifemobile/hero_phone.png" alt="brainlife.io Mobile App"
-                    class="hero-phone-image">
-            </div>
-        </div>
+    <main class="blm-main">
+        <!-- Hero -->
+        <section class="bl-hero site-hero">
+            <div class="blm-wrap blm-hero-grid">
+                <div class="blm-hero-copy">
+                    <p class="blm-eyebrow">{{ .Params.hero.eyebrow }}</p>
+                    <h1>{{ .Params.hero.title }}</h1>
+                    <p class="blm-hero-lead">{{ .Params.hero.subtitle }}</p>
 
-        <!-- Feature Cards -->
-        <div class="hero-features">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <h3>Real-time Metrics</h3>
-                <p>Monitor research progress instantly.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-lock"></i>
-                </div>
-                <h3>Secure Data</h3>
-                <p>Access your lab securely anywhere.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-bell"></i>
-                </div>
-                <h3>Mobile Alerts</h3>
-                <p>Get notifications for critical updates.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <h3>Fast Processing</h3>
-                <p>Empower neuroimaging on-the-go.</p>
-            </div>
-        </div>
-    </section>
+                    <dl class="blm-hero-tasks">
+                        {{ range .Params.hero.tasks }}
+                        <div>
+                            <dt>{{ .label }}</dt>
+                            <dd>{{ .description }}</dd>
+                        </div>
+                        {{ end }}
+                    </dl>
 
-    <!-- Homepage Section -->
-    <section class="bl-feature-section">
-        <div class="feature-content">
-            <h2>{{ .Params.homepage.title }}</h2>
-            <p>{{ .Params.homepage.description }}</p>
-        </div>
-        <div class="feature-image-single">
-            <img src="{{ .Params.homepage.image | relURL }}" alt="Homepage" class="homepage-image">
-        </div>
-    </section>
-
-    <!-- Notifications Section -->
-    <section class="bl-feature-section alt notification-section">
-        <div class="feature-content">
-            <h2>{{ .Params.notifications.title }}</h2>
-            <p>{{ .Params.notifications.description }}</p>
-        </div>
-        <div class="notification-grid">
-            <div class="notification-image-container">
-                <img src="{{ index .Params.notifications.images 0 | relURL }}" alt="Notification"
-                    class="notification-image">
-            </div>
-            <div class="notification-card">
-                <div class="notification-card-icon">
-                    <i class="fas fa-bell"></i>
+                    <div class="blm-store-buttons">
+                        <a href="{{ .Params.googlePlayUrl }}" class="blm-store-btn" target="_blank" rel="noopener noreferrer">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                alt="Get it on Google Play">
+                        </a>
+                        {{ with .Params.appStoreUrl }}
+                        <a href="{{ . }}" class="blm-store-btn">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                                alt="Download on the App Store">
+                        </a>
+                        {{ else }}
+                        <span class="blm-store-note">iOS download unavailable</span>
+                        {{ end }}
+                    </div>
                 </div>
-                <h3>{{ .Params.notifications.card_title }}</h3>
-                <p>{{ .Params.notifications.card_description }}</p>
-                <ul class="notification-features">
-                    {{ range .Params.notifications.features }}
+
+                <div class="blm-hero-stage">
+                    <img src="{{ .Params.hero.image | relURL }}"
+                        alt="brainlife.io Mobile on iPhone showing Quick Run and recent project activity"
+                        class="blm-hero-phone" width="663" height="1348" fetchpriority="high">
+                </div>
+            </div>
+        </section>
+
+        <!-- Connected Story Chapter Strip -->
+        {{ with .Params.chapters_nav }}
+        <nav class="blm-chapter-bar" aria-label="Mobile app sections">
+            <div class="blm-wrap blm-chapter-bar-inner">
+                <span class="blm-chapter-bar-label">Explore the app</span>
+                <ol class="blm-chapter-links">
+                    {{ range . }}
                     <li>
-                        <i class="fas fa-check-circle"></i>
-                        <span>{{ . }}</span>
+                        <a href="#{{ .id }}" class="blm-chapter-link">
+                            <span class="blm-chapter-link-num">{{ .number }}</span>
+                            <span>{{ .label }}</span>
+                        </a>
                     </li>
                     {{ end }}
-                </ul>
+                </ol>
             </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="bl-feature-section">
-        <div class="feature-content">
-            <h2>{{ .Params.projects.title }}</h2>
-            <p>{{ .Params.projects.description }}</p>
-        </div>
-        <div class="feature-images">
-            {{ range .Params.projects.images }}
-            <div class="phone-mockup">
-                <img src="{{ . | relURL }}" alt="Project">
-            </div>
-            {{ end }}
-        </div>
-    </section>
-
-    <!-- How it Works -->
-    <section class="bl-how-it-works">
-        <h2>{{ .Params.how_it_works.title }}</h2>
-        <p style="margin-bottom: 50px;">{{ .Params.how_it_works.subtitle }}</p>
-
-        <div class="steps-container">
-            {{ range .Params.how_it_works.steps }}
-            <div class="step-item">
-                <div class="step-icon">
-                    <i class="fas {{ .icon }}"></i>
-                </div>
-                <div class="step-content">
-                    <h3>{{ .title }}</h3>
-                    <p>{{ .description }}</p>
-                </div>
-            </div>
-            {{ end }}
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="bl-faq">
-        <h2>{{ .Params.faq.title }}</h2>
-
-        {{ range .Params.faq.items }}
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleFaq(this)">
-                {{ .question }}
-            </div>
-            <div class="faq-answer">
-                {{ .answer }}
-            </div>
-        </div>
+        </nav>
         {{ end }}
-    </section>
 
-    <!-- Footer CTA -->
-    <section class="bl-footer-cta">
-        <p>{{ .Params.cta.title }}</p>
-        <h2>{{ .Params.cta.subtitle }}</h2>
-        <p style="margin-bottom: 30px;">{{ .Params.cta.text }}</p>
+        <!-- Key Features -->
+        {{ with .Params.features }}
+        <section id="features" class="blm-section blm-story-section" aria-labelledby="mobile-features-title">
+            <div class="blm-wrap blm-feature-wrap">
+                <header class="blm-section-head blm-feature-head">
+                    <h2 id="mobile-features-title">{{ .title }}</h2>
+                    <p class="blm-lead">{{ .description }}</p>
+                </header>
 
-        <div class="app-buttons">
-            <a href="#" class="store-btn">
-                <i class="fab fa-apple fa-2x"></i>
-                <div>
-                    <small>Download on the</small><br>
-                    <strong>App Store</strong>
+                <div class="blm-features-grid">
+                    {{ range .items }}
+                    <article{{ with .id }} id="{{ . }}"{{ end }} class="blm-feature-card">
+                        <div class="blm-feature-body">
+                            <h3>{{ .title }}</h3>
+                            <p>{{ .description }}</p>
+                        </div>
+                        <div class="blm-feature-media">
+                            <img src="{{ .image | relURL }}" alt="{{ .alt }}" class="blm-feature-phone" width="{{ .image_width | default 828 }}" height="{{ .image_height | default 1768 }}" loading="lazy" decoding="async">
+                        </div>
+                    </article>
+                    {{ end }}
                 </div>
-            </a>
-            <a href="{{ .Params.googlePlayUrl }}" class="store-btn">
-                <i class="fab fa-google-play fa-2x"></i>
-                <div>
-                    <small>GET IT ON</small><br>
-                    <strong>Google Play</strong>
+            </div>
+        </section>
+        {{ end }}
+
+        <!-- Pipeline Check-In -->
+        {{ with .Params.story_morning }}
+        <section id="{{ .id }}" class="blm-section blm-story-section">
+            <div class="blm-wrap blm-story-grid blm-story-grid--scene-right">
+                <div class="blm-story-copy">
+                    <div class="blm-chapter-meta">
+                        <span class="blm-chapter-num">{{ .number }}</span>
+                        <span class="blm-chapter-rule" aria-hidden="true"></span>
+                        <span class="blm-chapter-moment">{{ .moment }}</span>
+                    </div>
+                    <h2>{{ .title }}</h2>
+                    <p class="blm-lead">{{ .description }}</p>
+                    {{ with .bullets }}
+                    <ul class="blm-check-list">
+                        {{ range . }}
+                        <li>
+                            <span class="blm-check-icon" aria-hidden="true">
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3.5 8.5 6.5 11.5 12.5 5"/>
+                                </svg>
+                            </span>
+                            <span>{{ . }}</span>
+                        </li>
+                        {{ end }}
+                    </ul>
+                    {{ end }}
                 </div>
-            </a>
-        </div>
-    </section>
+
+                <div class="blm-story-scene blm-story-scene--phone-right">
+                    <div class="blm-scene-aura" aria-hidden="true"></div>
+                    <img src="{{ .person_image | relURL }}" alt="{{ .person_alt }}"
+                        class="blm-story-person" loading="lazy">
+                    <figure class="blm-story-phone-wrap">
+                        <img src="{{ .phone_image | relURL }}" alt="{{ .phone_alt }}"
+                            class="blm-story-phone" loading="lazy">
+                        <figcaption class="blm-phone-tag">{{ .phone_caption }}</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+        {{ end }}
+
+        <!-- How It Works -->
+        {{ with .Params.how_it_works }}
+        <section class="blm-section blm-section--band">
+            <div class="blm-wrap">
+                <header class="blm-section-head">
+                    <span class="blm-kicker">{{ .eyebrow }}</span>
+                    <h2>{{ .title }}</h2>
+                    <p class="blm-lead">{{ .subtitle }}</p>
+                </header>
+
+                <ol class="blm-steps-grid">
+                    {{ range $index, $step := .steps }}
+                    <li class="blm-step-card">
+                        <div class="blm-step-top">
+                            <span class="blm-step-num">{{ $step.number }}</span>
+                            <div class="blm-icon-badge" aria-hidden="true">
+                                {{ if eq $index 0 }}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>
+                                </svg>
+                                {{ else if eq $index 1 }}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+                                </svg>
+                                {{ else if eq $index 2 }}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="6 4 20 12 6 20 6 4"/>
+                                </svg>
+                                {{ else }}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                                </svg>
+                                {{ end }}
+                            </div>
+                        </div>
+                        <h3>{{ $step.title }}</h3>
+                        <p>{{ $step.description }}</p>
+                    </li>
+                    {{ end }}
+                </ol>
+            </div>
+        </section>
+        {{ end }}
+
+        <!-- FAQ -->
+        {{ with .Params.faq }}
+        <section class="blm-section">
+            <div class="blm-wrap blm-faq-layout">
+                <div class="blm-faq-intro">
+                    <span class="blm-kicker">{{ .eyebrow }}</span>
+                    <h2>{{ .title }}</h2>
+                    <p class="blm-lead">{{ .subtitle }}</p>
+                </div>
+
+                <div class="blm-faq-list">
+                    {{ range $index, $item := .items }}
+                    <details class="blm-faq-item"{{ if eq $index 0 }} open{{ end }}>
+                        <summary>{{ $item.question }}</summary>
+                        <div class="blm-faq-answer">
+                            <p>{{ $item.answer }}</p>
+                        </div>
+                    </details>
+                    {{ end }}
+                </div>
+            </div>
+        </section>
+        {{ end }}
+
+        <!-- Final Download CTA -->
+        {{ with .Params.cta }}
+        <section class="blm-section blm-section--band blm-cta-section">
+            <div class="blm-wrap">
+                <div class="blm-cta-card">
+                    <span class="blm-kicker">{{ .eyebrow }}</span>
+                    <h2>{{ .title }}</h2>
+                    <p class="blm-lead">{{ .text }}</p>
+                    <div class="blm-store-buttons blm-store-buttons--center">
+                        <a href="{{ $.Params.googlePlayUrl }}" class="blm-store-btn" target="_blank" rel="noopener noreferrer">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                alt="Get it on Google Play">
+                        </a>
+                        {{ with $.Params.appStoreUrl }}
+                        <a href="{{ . }}" class="blm-store-btn">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                                alt="Download on the App Store">
+                        </a>
+                        {{ else }}
+                        <span class="blm-store-note">iOS download unavailable</span>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+        </section>
+        {{ end }}
     </main>
+
     {{ partial "site-footer.html" . }}
 
-    <script>
-        function toggleFaq(element) {
-            const faqItem = element.parentElement;
-            const answer = element.nextElementSibling;
-            const isVisible = answer.style.display === 'block';
-
-            // Close all others
-            document.querySelectorAll('.faq-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
-
-            // Toggle current
-            if (!isVisible) {
-                faqItem.classList.add('active');
-                answer.style.display = 'block';
-            }
-        }
-    </script>
 </body>
 
 </html>
