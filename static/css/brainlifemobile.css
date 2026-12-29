@@ -1,7 +1,6 @@
 /* brainlife.io Mobile Landing Page — Story-Driven Editorial Layout
    Strictly scoped under .bl-mobile-page.
-   Inherits exact site theme tokens (--bg, --band, --panel, --ink, --muted, --accent, --line)
-   and .site-hero background from site-theme.css without modifying them. */
+   Uses the shared theme colors and hero image from site-theme.css. */
 
 html {
     scroll-behavior: smooth;
@@ -151,7 +150,6 @@ html {
 }
 
 .bl-mobile-page .blm-store-btn:hover {
-    transform: translateY(-2px);
     opacity: 0.94;
 }
 
@@ -206,7 +204,7 @@ html {
     gap: 8px;
     padding: 7px 13px;
     border-radius: 999px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     color: var(--ink);
     font-size: 0.86rem;
@@ -363,14 +361,10 @@ html {
     transition: transform 0.35s ease;
 }
 
-.bl-mobile-page .blm-story-scene:hover .blm-story-phone-wrap .blm-story-phone {
-    transform: translateY(-4px);
-}
-
 .bl-mobile-page .blm-phone-tag {
     padding: 5px 12px;
     border-radius: 999px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     color: var(--muted);
     font-size: 0.78rem;
@@ -427,7 +421,7 @@ html {
 .bl-mobile-page .blm-repo-card {
     padding: 13px 11px;
     border-radius: 12px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     display: flex;
     flex-direction: column;
@@ -458,7 +452,7 @@ html {
 .bl-mobile-page .blm-chip {
     padding: 5px 12px;
     border-radius: 999px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     color: var(--accent);
     font-size: 0.79rem;
@@ -500,7 +494,7 @@ html {
     display: flex;
     flex-direction: column;
     border-radius: 18px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     overflow: hidden;
     transition: border-color 0.25s ease, transform 0.25s ease;
@@ -508,7 +502,6 @@ html {
 
 .bl-mobile-page .blm-feature-card:hover {
     border-color: rgb(87 183 227 / 42%);
-    transform: translateY(-3px);
 }
 
 .bl-mobile-page .blm-feature-media {
@@ -531,10 +524,6 @@ html {
     height: auto;
     filter: drop-shadow(0 20px 36px rgb(0 0 0 / 50%));
     transition: transform 0.35s ease;
-}
-
-.bl-mobile-page .blm-feature-card:hover .blm-feature-phone {
-    transform: translateY(-4px);
 }
 
 .bl-mobile-page .blm-feature-body {
@@ -603,7 +592,7 @@ html {
 .bl-mobile-page .blm-step-card {
     padding: 26px 24px;
     border-radius: 14px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     display: flex;
     flex-direction: column;
@@ -667,7 +656,7 @@ html {
 
 .bl-mobile-page .blm-faq-item {
     border-radius: 14px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     transition: border-color 0.2s ease;
 }
@@ -743,7 +732,7 @@ html {
     overflow: hidden;
     padding: clamp(40px, 6vw, 68px) clamp(24px, 5vw, 60px);
     border-radius: 20px;
-    background: var(--panel);
+    background: var(--bg-2, var(--panel));
     border: 1px solid var(--line);
     text-align: center;
 }
@@ -875,6 +864,21 @@ html {
     }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .bl-mobile-page .blm-store-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .bl-mobile-page .blm-feature-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .bl-mobile-page .blm-story-scene:hover .blm-story-phone,
+    .bl-mobile-page .blm-feature-card:hover .blm-feature-phone {
+        transform: translateY(-4px);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -882,6 +886,8 @@ html {
 
     .bl-mobile-page .blm-store-btn,
     .bl-mobile-page .blm-story-phone,
+    .bl-mobile-page .blm-feature-card,
+    .bl-mobile-page .blm-feature-phone,
     .bl-mobile-page .blm-faq-item summary::after {
         transition: none;
     }
